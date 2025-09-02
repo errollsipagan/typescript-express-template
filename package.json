@@ -1,0 +1,25 @@
+{
+  "name": "express-ts-esbuild-example",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only --project tsconfig.server.json src/server/index.ts",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:client": "node ./scripts/build-client.js",
+    "build": "npm run build:client && npm run build:server",
+    "start": "cross-env NODE_ENV=production node dist/server/index.js",
+    "lint": "eslint . --ext .ts"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mime": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.6.0",
+    "cross-env": "^10.0.0",
+    "esbuild": "^0.19.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.5.0"
+  }
+}
